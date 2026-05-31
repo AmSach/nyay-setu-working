@@ -148,7 +148,8 @@ async def stream_groq_chat(messages, model, max_tokens=1024):
                 if content:
                     yield content
 
-            except Exception:
+            except Exception as e:
+                logger.debug(f"Stream chunk parse error (non-fatal): {e}")
                 continue
 
 
